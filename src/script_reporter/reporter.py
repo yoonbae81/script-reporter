@@ -65,3 +65,14 @@ class ScriptReporter:
             "trace": error_trace
         }
         self._notify(result_data)
+
+    def log(self, message):
+        result_data = {
+            "title": self.title,
+            "host": self.host,
+            "stage": self.current_stage,
+            "status": "INFO",
+            "duration": self._get_duration(),
+            "message": message
+        }
+        self._notify(result_data)

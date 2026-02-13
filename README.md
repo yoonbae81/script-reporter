@@ -30,23 +30,23 @@ from script_reporter import ScriptReporter
 import traceback
 
 # Initialize with a title (auto-detects Discord/Telegram from Env)
-reporter = ScriptReporter("My Automation Task")
+sr = ScriptReporter("My Automation Task")
 
 try:
     # 1. Start a stage
-    reporter.stage("DATA_FETCH")
+    sr.stage("DATA_FETCH")
     # ... your logic ...
     
     # 2. Update stage as you progress
-    reporter.stage("PROCESSING")
+    sr.stage("PROCESSING")
     # ... your logic ...
     
     # 3. Report success with optional detail dictionary
-    reporter.success({"items_processed": 100, "status": "all_good"})
+    sr.success({"items_processed": 100, "status": "all_good"})
 
 except Exception:
     # 4. Report failure with traceback
-    reporter.fail(traceback.format_exc())
+    sr.fail(traceback.format_exc())
 ```
 
 ### 2. Manual Configuration
@@ -62,8 +62,8 @@ adapters = [
     TelegramAdapter(token="BOT_TOKEN", chat_id="CHAT_ID")
 ]
 
-reporter = ScriptReporter("Manual Config Task", adapters=adapters)
-reporter.success({"msg": "Hello from code!"})
+sr = ScriptReporter("Manual Config Task", adapters=adapters)
+sr.success({"msg": "Hello from code!"})
 ```
 
 ## 📊 JSON Log Format
@@ -76,7 +76,7 @@ __RESULT__ {"title": "My Task", "host": "server-01", "stage": "COMPLETE", "statu
 
 ## 🛠 Advanced Concepts
 
-- **Stages**: Use `reporter.stage("NAME")` to track progress. If `reporter.fail()` is called, it identifies the last successful stage.
+- **Stages**: Use `sr.stage("NAME")` to track progress. If `sr.fail()` is called, it identifies the last successful stage.
 - **Duration**: Tracks time from `ScriptReporter()` initialization to `success()`/`fail()` call.
 - **Discord Rich Embeds**: `DiscordAdapter` automatically formats details and errors into beautiful rich embeds.
 
