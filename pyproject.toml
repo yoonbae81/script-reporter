@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "script-reporter"
+version = "0.1.0"
+authors = [
+    { name = "Yoonbae Cho", email = "y@xcv.kr" },
+]
+description = "A lightweight status reporter for Python scripts with Discord and Telegram support"
+readme = "README.md"
+requires-python = ">=3.7"
+keywords = ["reporter", "notification", "discord", "telegram", "script", "monitoring"]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yoonbae81/script-reporter"
+"Bug Tracker" = "https://github.com/yoonbae81/script-reporter/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
